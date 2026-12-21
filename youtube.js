@@ -1,4 +1,4 @@
-// Xử lý quảng cáo video trên YouTube: bấm "Bỏ qua" hoặc tua quảng cáo tới cuối.
+// Khi đang xem video: tua nhanh quảng cáo cho hết và tự bấm "Bỏ qua".
 const SKIP_SELECTORS = [
   ".ytp-skip-ad-button",
   ".ytp-ad-skip-button",
@@ -7,8 +7,9 @@ const SKIP_SELECTORS = [
   ".ytp-ad-overlay-close-button",
 ].join(",");
 
-let mutedByUs = false;
+let inAd = false;
 let prevMuted = false;
+let prevRate = 1;
 
 function handleAd() {
   const player = document.querySelector("#movie_player");
@@ -16,24 +17,28 @@ function handleAd() {
   if (!player || !video) return;
 
   if (player.classList.contains("ad-showing")) {
-    if (!mutedByUs) {
+    if (!inAd) {
+      inAd = true;
       prevMuted = video.muted;
-      mutedByUs = true;
+      prevRate = video.playbackRate;
     }
-    video.muted = true;
 
-    // Tua quảng cáo tới cuối
+    video.muted = true;
+    video.playbackRate = 16; // dự phòng nếu không tua được
+
+    // Tua tới cuối quảng cáo
     if (Number.isFinite(video.duration) && video.duration > 0) {
       video.currentTime = video.duration;
     }
 
-    // Bấm nút "Bỏ qua" nếu có
+    // Bấm "Bỏ qua" nếu có nút
     document.querySelectorAll(SKIP_SELECTORS).forEach((btn) => btn.click());
-  } else if (mutedByUs) {
-    // Hết quảng cáo: trả lại trạng thái âm thanh cũ
+  } else if (inAd) {
+    // Hết quảng cáo: trả lại âm thanh và tốc độ cũ
+    inAd = false;
     video.muted = prevMuted;
-    mutedByUs = false;
+    video.playbackRate = prevRate;
   }
 }
 
-setInterval(handleAd, 250);
+setInterval(handleAd, 100);
