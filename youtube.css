@@ -1,0 +1,17 @@
+/* Quảng cáo tĩnh trên YouTube */
+#masthead-ad,
+#player-ads,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-display-ad-renderer,
+ytd-banner-promo-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-companion-slot-renderer,
+ytd-statement-banner-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.video-ads.ytp-ad-module {
+  display: none !important;
+}

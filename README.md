@@ -22,6 +22,8 @@ Extension Chrome (Manifest V3) chặn quảng cáo banner.
 | `rules.json` | Danh sách domain quảng cáo bị chặn |
 | `content.css` | Selector ẩn khung quảng cáo |
 | `content.js` | Dọn quảng cáo chèn động vào trang |
+| `youtube.css` | Ẩn quảng cáo tĩnh trên YouTube |
+| `youtube.js` | Tự bấm "Bỏ qua" và tua quảng cáo video trên YouTube |
 
 ## Thêm domain cần chặn
 
