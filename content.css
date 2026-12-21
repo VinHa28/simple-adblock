@@ -1,0 +1,11 @@
+ins.adsbygoogle,
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[id^="google_ads_iframe"],
+div[id^="google_ads_iframe"],
+div[id*="div-gpt-ad"],
+[class*="adsbygoogle"],
+[id^="ad-"], [id^="ads-"],
+[class^="ad-banner"], [class*=" ad-banner"] {
+  display: none !important;
+}
