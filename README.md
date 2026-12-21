@@ -29,6 +29,14 @@ Extension Chrome (Manifest V3) chặn quảng cáo banner.
 
 Thêm một rule mới vào `rules.json` với `id` không trùng và `urlFilter` dạng `||ten-mien.com^`.
 
+## Quyền riêng tư
+
+Extension không thu thập, lưu trữ hay gửi bất kỳ dữ liệu nào. Quyền truy cập mọi trang (`<all_urls>`) chỉ dùng để chèn CSS/JS ẩn quảng cáo.
+
+## Miễn trừ trách nhiệm
+
+Đây là dự án học tập. Việc tua hoặc bỏ qua quảng cáo trên YouTube có thể vi phạm Điều khoản dịch vụ của YouTube và dẫn tới cảnh báo hoặc hạn chế phát video. Người dùng tự chịu trách nhiệm khi sử dụng.
+
 ## License
 
 MIT, xem [LICENSE](LICENSE).
